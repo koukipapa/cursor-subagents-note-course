@@ -20,7 +20,7 @@
 
 | 読む | 触る |
 |------|------|
-| [`docs/analogy/文化祭-喫茶店で学ぶオーケストレーション.md`](docs/analogy/文化祭-喫茶店で学ぶオーケストレーション.md) | `open prototype/bunkasai-cafe-app/index.html` |
+| [`docs/analogy/文化祭-喫茶店で学ぶオーケストレーション.md`](docs/analogy/文化祭-喫茶店で学ぶオーケストレーション.md) | 下の「プロトタイプを開く」を実行 |
 
 - **実行委員長** → 班長（メイン Agent）
 - **接客リハ係** → `shiken-mae-check`
@@ -29,6 +29,16 @@
 - **開店前チェック** → `verifier`
 
 （数学の例は [`prototype/math-check-app/`](prototype/math-check-app/) に残しています）
+
+### プロトタイプを開く（ホーム `~` からでもOK）
+
+```bash
+/Users/apple/Projects/cursor-subagents-note-course/open-bunkasai-demo.sh
+```
+
+文化祭デモ。数学版は `open-math-demo.sh`。
+
+※ `open prototype/...` だけだと **今いるフォルダ** 基準なので、`~` では開けません。フルパスか上記スクリプトを使ってください。
 
 ## 5分で試す（プロトタイプ）
 

@@ -3,7 +3,7 @@
 **いちばんわかりやすいたとえ**用のプロトタイプです。
 
 ```bash
-open prototype/bunkasai-cafe-app/index.html
+/Users/apple/Projects/cursor-subagents-note-course/open-bunkasai-demo.sh
 ```
 
 | 画面のラベル | Cursor |
