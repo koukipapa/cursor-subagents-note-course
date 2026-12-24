@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>教材用 — Cursor 画面イメージ（サブエージェント設定）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; font-family: -apple-system, "Hiragino Sans", sans-serif; }
+    body { background: #1e1e1e; color: #ccc; height: 100vh; display: flex; }
+    .sidebar { width: 260px; background: #252526; border-right: 1px solid #333; padding: 12px; font-size: 13px; }
+    .sidebar h2 { font-size: 11px; color: #888; text-transform: uppercase; margin: 8px 0 6px; }
+    .tree .open { color: #e8e8e8; }
+    .tree .file { padding-left: 18px; color: #9cdcfe; }
+    .tree .file.active { background: #37373d; border-radius: 4px; }
+    .editor { flex: 1; display: flex; flex-direction: column; }
+    .tabs { background: #2d2d2d; padding: 6px 12px; font-size: 12px; border-bottom: 1px solid #333; }
+    .tabs span { background: #1e1e1e; padding: 4px 10px; border-radius: 4px 4px 0 0; }
+    .code { flex: 1; padding: 16px 20px; font-family: "SF Mono", Menlo, monospace; font-size: 14px; line-height: 1.55; }
+    .ln { color: #6e7681; display: inline-block; width: 28px; }
+    .k { color: #569cd6; }
+    .s { color: #ce9178; }
+    .c { color: #6a9955; }
+    .chat { width: 320px; background: #252526; border-left: 1px solid #333; padding: 12px; font-size: 13px; }
+    .chat h2 { font-size: 12px; color: #888; margin-bottom: 8px; }
+    .bubble { background: #37373d; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
+    .bubble.user { background: #264f78; }
+    .badge { display: inline-block; background: #3c3c3c; color: #4ec9b0; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+    .note { position: fixed; bottom: 8px; right: 8px; font-size: 11px; color: #666; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="panel-folder">
+    <h2>Explorer</h2>
+    <div class="tree">
+      <div class="open">▼ cursor-subagents-note-course</div>
+      <div class="open" style="padding-left:12px">▼ .cursor</div>
+      <div class="open" style="padding-left:24px">▼ agents</div>
+      <div class="file active" style="padding-left:36px">shiken-mae-check.md</div>
+      <div class="file" style="padding-left:36px">verifier.md</div>
+      <div class="file" style="padding-left:36px">homework-debugger.md</div>
+    </div>
+  </aside>
+  <main class="editor" id="panel-editor">
+    <div class="tabs"><span>shiken-mae-check.md</span></div>
+    <pre class="code" id="panel-yaml"><span class="ln">1</span><span class="k">---</span>
+<span class="ln">2</span><span class="k">name:</span> shiken-mae-check
+<span class="ln">3</span><span class="k">description:</span> <span class="s">定期テスト前に例題を自分の言葉で説明できるか確認する練習相手</span>
+<span class="ln">4</span><span class="k">model:</span> inherit
+<span class="ln">5</span><span class="k">readonly:</span> <span class="k">true</span>
+<span class="ln">6</span><span class="k">---</span>
+<span class="ln">7</span>
+<span class="ln">8</span>あなたは優しい先輩です。質問は<strong>1つずつ</strong>。
+<span class="ln">9</span><span class="c"># ファイルは変更しない（readonly）</span></pre>
+  </main>
+  <aside class="chat" id="panel-chat" style="display:none">
+    <h2>Agent</h2>
+    <div class="bubble user"><span class="badge">/shiken-mae-check</span> 数学の「一次方程式」、例題を説明できるか聞いて</div>
+    <div class="bubble">理解チェック係として、まず1問だけ。<br/>「x を求めるとき、最初に何をする？」</div>
+  </aside>
+  <p class="note">教材用の画面再現（実際の Cursor と見た目は異なります）</p>
+  <script>
+    const q = new URLSearchParams(location.search);
+    if (q.get("view") === "chat") {
+      document.getElementById("panel-chat").style.display = "block";
+      document.querySelector(".editor").style.flex = "1";
+    }
+    if (q.get("view") === "readonly") {
+      document.querySelector(".code").innerHTML += "\n<span class=\"ln\">10</span><span class=\"c\"># ポイント: readonly: true → 編集しない係</span>";
+    }
+  </script>
+</body>
+</html>

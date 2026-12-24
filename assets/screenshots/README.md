@@ -8,13 +8,23 @@
 |----------|------|
 | `01-official-docs-subagents-top.png` | 公式「Agents Window subagents」ページ上部 |
 
-## これから Cursor で撮影（講座のメイン画像）
+## プロトタイプ講座用（Rule 必須 02〜06）
+
+| ファイル名 | 内容 | ソース |
+|------------|------|--------|
+| `02-folder-agents.png` | `.cursor/agents/` と `.md` 一覧 | mock または実機 Cursor |
+| `03-yaml-name-description.png` | YAML の `name` / `description` | mock エディタ部 |
+| `04-body-instructions.png` | 本文の「やること」 | mock エディタ部 |
+| `05-readonly-flag.png` | `readonly: true` の行 | mock（`?view=readonly`） |
+| `06-slash-invoke-example.png` | `/shiken-mae-check` チャット例 | mock（`?view=chat`） |
+
+教材用 mock: `cursor-mock-prototype.html`（実機スクショに差し替え可）
+
+## 任意：実機 Cursor で上書き推奨
 
 | 予定ファイル名 | 撮る画面 |
 |----------------|----------|
-| `02-cursor-explorer-agents-folder.png` | 左サイドバーで `.cursor/agents` が展開され、3つの `.md` が見える |
-| `03-cursor-editor-verifier-frontmatter.png` | `verifier.md` を開き、`name` / `description` の YAML が読める |
-| `04-cursor-chat-slash-verifier.png` | チャット入力に `/verifier ...` を入れた状態 |
+| `02-cursor-explorer-agents-folder.png` | 左サイドバーで `.cursor/agents` が展開され、4つの `.md` が見える |
 | `05-cursor-subagent-result.png` | サブエージェントが動いて結果が返ったところ（タスクカード含む） |
 
 ## 撮影のコツ（中学生向け記事用）

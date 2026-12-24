@@ -9,15 +9,22 @@
 - note 執筆用アウトライン: [`docs/note-article/OUTLINE.md`](docs/note-article/OUTLINE.md)
 - 作業記録・スクショ置き場: `docs/work-log/` / `assets/screenshots/`
 
-## 5分で試す
+## 強制ルール（講座作業）
+
+`.cursor/rules/subagent-note-prototype-course.mdc` が **alwaysApply** で有効です。  
+プロトタイプ優先・中学生向け表現・設定ポイントのスクショ 02〜06 は省略禁止です。
+
+## 5分で試す（プロトタイプ）
 
 1. [Cursor](https://cursor.com) でこのフォルダを開く  
 2. 左のファイルツリーで `.cursor/agents/verifier.md` を開き、中身をざっと読む  
 3. Agent チャットに次を貼る:
 
 ```text
-/verifier このリポジトリに .cursor/agents が3つあるか確認して
+/shiken-mae-check 数学の一次方程式、例題を自分の言葉で説明できるか1問ずつ聞いて
 ```
+
+くわしい設計: [`docs/prototype/01-シンプル設計プロトタイプ.md`](docs/prototype/01-シンプル設計プロトタイプ.md)
 
 ## サブエージェント一覧
 
