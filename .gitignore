@@ -1,0 +1,33 @@
+# 秘密情報（絶対にGitHubへ上げない）
+.env
+.env.*
+.env.local
+*.pem
+*.key
+*.p12
+credentials.json
+**/secrets/**
+**/api-keys/**
+config/local.json
+
+# Cursor / Grok のローカル設定（MCPにトークンが入ることがある）
+.cursor/mcp.json
+.grok/mcp.json
+
+# OS・エディタ
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# 依存関係・ビルド
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
+
+# 作業中の下書き（個人メモだけ残す場合）
+docs/work-log/private/
