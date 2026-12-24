@@ -14,17 +14,19 @@
 `.cursor/rules/subagent-note-prototype-course.mdc` が **alwaysApply** で有効です。  
 プロトタイプ優先・中学生向け表現・設定ポイントのスクショ 02〜06 は省略禁止です。
 
-## アプリのイメージ（まずここ）
+## いちばんわかりやすいたとえ（推奨）
 
-ブラウザで動く **数学・理解チェック画面**（チャット風）:
+**文化祭で教室喫茶を出す** = オーケストレーションの見本です。
 
-```bash
-open prototype/math-check-app/index.html
-```
+| 読む | 触る |
+|------|------|
+| [`docs/analogy/文化祭-喫茶店で学ぶオーケストレーション.md`](docs/analogy/文化祭-喫茶店で学ぶオーケストレーション.md) | `open prototype/bunkasai-cafe-app/index.html` |
 
-- 画面: `prototype/math-check-app/`
-- 本番 AI: Cursor の `/shiken-mae-check`
-- 解説: [`docs/prototype/02-数学理解チェック-役割表と使い方.md`](docs/prototype/02-数学理解チェック-役割表と使い方.md)
+- **実行委員長** → 班長（メイン Agent）
+- **接客リハ係** → `shiken-mae-check`
+- **開店前チェック** → `verifier`
+
+（数学の例は [`prototype/math-check-app/`](prototype/math-check-app/) に残しています）
 
 ## 5分で試す（プロトタイプ）
 

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>文化祭 教室喫茶 — 進行デモ</title>
+  <style>
+    :root {
+      --bg: #fff7ed;
+      --card: #fff;
+      --brown: #78350f;
+      --accent: #c2410c;
+      --soft: #ffedd5;
+      --text: #431407;
+      --muted: #9a3412;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", system-ui, sans-serif;
+      background: linear-gradient(180deg, #fed7aa 0%, var(--bg) 35%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 36px; }
+    h1 { font-size: 1.4rem; text-align: center; margin: 0 0 4px; }
+    .sub { text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .roles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+    .role {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 10px;
+      border: 2px solid var(--soft);
+    }
+    .role strong { display: block; color: var(--accent); margin-bottom: 4px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(67, 20, 7, 0.08);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .step-bar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .pill {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--brown);
+    }
+    .pill.on { background: var(--accent); color: #fff; }
+    .msg { padding: 10px 12px; border-radius: 12px; margin: 8px 0; font-size: 0.92rem; line-height: 1.5; }
+    .msg.boss { background: #fef3c7; border-left: 4px solid #f59e0b; }
+    .msg.sub { background: var(--soft); }
+    .msg.you { background: var(--accent); color: #fff; text-align: right; }
+    .tag { font-size: 0.65rem; font-weight: 700; opacity: 0.85; display: block; margin-bottom: 4px; }
+    button {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button.secondary { background: var(--soft); color: var(--brown); margin-top: 8px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #fdba74;
+      border-radius: 10px;
+      margin: 8px 0;
+      font-size: 1rem;
+    }
+    footer { text-align: center; font-size: 0.72rem; color: var(--muted); margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>☕ 文化祭・教室喫茶</h1>
+    <p class="sub">テーマ決定 → 接客リハ → 委員長まとめ（オーケストレーションの見本）</p>
+
+    <div class="roles">
+      <div class="role"><strong>実行委員長</strong>班長（メイン Agent）<br/>進行・まとめ</div>
+      <div class="role"><strong>接客リハ係</strong>shiken-mae-check<br/>説明の練習だけ</div>
+    </div>
+
+    <section class="card" id="main">
+      <div class="step-bar" id="pills"></div>
+      <div id="content"></div>
+      <div id="inputArea" style="display:none">
+        <input id="answer" placeholder="自分の言葉でおすすめを説明" />
+        <button type="button" id="sendBtn">送信</button>
+      </div>
+      <button type="button" id="nextBtn">次へ</button>
+      <button type="button" class="secondary" id="resetBtn">最初から</button>
+    </section>
+    <footer>プロトタイプ · Cursor本番はチャットで例2の長文を班長へ</footer>
+  </div>
+  <script>
+    const STEPS = [
+      {
+        pills: [1, 0, 0],
+        html: `<div class="msg boss"><span class="tag">実行委員長（班長）</span>文化祭のテーマが<strong>「昭和レトロ喫茶」</strong>で決まったね。まず接客リハ係に、おすすめの言い方を練習しよう。</div>`,
+        hideNext: false,
+      },
+      {
+        pills: [1, 1, 0],
+        html: `<div class="msg sub"><span class="tag">接客リハ係</span>ブレンドコーヒーを勧めるとき、<strong>豆の何がいいか</strong>を自分の言葉で1文だけ言ってみて。</div>`,
+        showInput: true,
+      },
+      {
+        pills: [1, 1, 0],
+        afterAnswer: true,
+        html: `<div class="msg sub"><span class="tag">接客リハ係</span><strong>できていること:</strong> 香り・できたてが伝わっている。<br/><strong>もう一歩:</strong> 提供にかかる時間を足すと安心感が出る。</div>`,
+      },
+      {
+        pills: [1, 1, 1],
+        html: `<div class="msg boss"><span class="tag">実行委員長（オーケストレーション完了イメージ）</span>
+          今日のまとめ<br/>
+          ✅ メニューおすすめの説明ができた<br/>
+          📋 明日: verifier に開店前チェック（カップ・お湯・掲示）<br/>
+          <small>※本番は班長が chugakusei-checker や verifier も順番に呼べる</small></div>`,
+      },
+    ];
+    let i = 0;
+    const pillsEl = document.getElementById("pills");
+    const content = document.getElementById("content");
+    const nextBtn = document.getElementById("nextBtn");
+    const inputArea = document.getElementById("inputArea");
+    const labels = ["テーマ", "接客リハ", "委員長まとめ"];
+
+    function renderPills(state) {
+      pillsEl.innerHTML = labels
+        .map((l, idx) => `<span class="pill ${state[idx] ? "on" : ""}">${l}</span>`)
+        .join("");
+    }
+
+    function show() {
+      const s = STEPS[i];
+      renderPills(s.pills);
+      content.innerHTML = s.html || "";
+      inputArea.style.display = s.showInput ? "block" : "none";
+      nextBtn.style.display = s.showInput ? "none" : "block";
+      if (s.showInput) document.getElementById("answer").focus();
+    }
+
+    nextBtn.onclick = () => {
+      if (i < STEPS.length - 1) {
+        i++;
+        show();
+      } else nextBtn.disabled = true;
+    };
+
+    document.getElementById("sendBtn").onclick = () => {
+      const t = document.getElementById("answer").value.trim();
+      if (!t) return;
+      content.innerHTML +=
+        '<div class="msg you"><span class="tag">あなた（店員）</span>' +
+        t.replace(/</g, "&lt;") +
+        "</div>";
+      inputArea.style.display = "none";
+      i++;
+      show();
+    };
+
+    document.getElementById("resetBtn").onclick = () => location.reload();
+    show();
+  </script>
+</body>
+</html>
