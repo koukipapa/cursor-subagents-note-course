@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>理解チェック練習 — 数学（プロトタイプ）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #fff;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --ok: #059669;
+      --hint: #d97706;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+      background: linear-gradient(160deg, #e0f2fe 0%, var(--bg) 40%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+  header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 { font-size: 1.35rem; margin: 0 0 6px; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .setup label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .setup select, .setup input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: #e2e8f0; color: var(--text); margin-top: 8px; }
+    .chat { display: none; }
+    .chat.active { display: block; }
+    .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .messages {
+      max-height: 380px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .msg {
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .msg.senpai { background: #f1f5f9; align-self: flex-start; max-width: 95%; }
+    .msg.you { background: var(--primary); color: #fff; align-self: flex-end; max-width: 85%; }
+    .msg .label { font-size: 0.7rem; font-weight: 700; opacity: 0.75; display: block; margin-bottom: 4px; }
+    .feedback { border-left: 4px solid var(--ok); padding-left: 10px; margin-top: 6px; }
+    .feedback .step { margin: 4px 0; }
+    .feedback .step strong { color: var(--ok); }
+    .feedback .step.hint strong { color: var(--hint); }
+    .composer { display: flex; gap: 8px; }
+    .composer input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+    .composer button { width: auto; padding: 12px 18px; }
+    .orchestrator {
+      background: #fef3c7;
+      border: 1px dashed #f59e0b;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .orchestrator.show { display: block; }
+    footer { text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>📐 理解チェック練習</h1>
+      <p>暗記じゃなく、自分の言葉で説明できるかを確認するアプリ（画面プロトタイプ）</p>
+      <span class="badge">本番のAI頭脳 → Cursor の shiken-mae-check</span>
+    </header>
+
+    <section class="card setup" id="setup">
+      <label for="subject">教科</label>
+      <select id="subject">
+        <option value="数学">数学</option>
+        <option value="英語">英語</option>
+        <option value="理科">理科</option>
+      </select>
+      <label for="unit">単元（例）</label>
+      <input id="unit" value="一次方程式" />
+      <button type="button" id="startBtn">練習をはじめる</button>
+    </section>
+
+    <section class="card chat" id="chat">
+      <div class="meta" id="sessionMeta"></div>
+      <div class="orchestrator" id="orchNote">
+        <strong>オーケストレーション（班長）のイメージ:</strong>
+        あなたはこの画面で練習します。Cursor では班長が同じ流れを組み、<code>shiken-mae-check</code> サブが質問役を担当します。
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="composer">
+        <input id="answer" placeholder="自分の言葉で説明してみよう" autocomplete="off" />
+        <button type="button" id="sendBtn">送信</button>
+      </div>
+      <button type="button" class="secondary" id="resetBtn">最初から</button>
+    </section>
+
+    <footer>
+      教材用プロトタイプ · APIキー不要 · データはブラウザ内だけ
+    </footer>
+  </div>
+  <script>
+    const QUESTIONS = [
+      {
+        q: "例題: x + 3 = 7 を解くとき、最初に何をするか、自分の言葉で説明してみて。",
+        ok: (t) => /両辺|同じ|引く|3|移項|左|右/.test(t) && t.length >= 8,
+        good: "式の両辺から同じ操作をする、という考えが言えている。",
+        more: "「なぜ両辺から同じ数をするのか」を1文足すとより完璧。",
+      },
+      {
+        q: "いいね。次は、両辺から3を引いたあと、x だけにする式はどうなる？",
+        ok: (t) => /x\s*=\s*4|xは4|＝\s*4/.test(t.replace(/\s/g, "")) || (t.includes("4") && t.includes("x")),
+        good: "x = 4 までつながっている。",
+        more: "「7 − 3 = 4」と計算の途中も言えると説明が強い。",
+      },
+      {
+        q: "最後に、解けたか確かめる方法を1つだけ言って。",
+        ok: (t) => /代入|入れ|左辺|右辺|确か|確か|4\s*\+\s*3|3\s*\+\s*4/.test(t),
+        good: "代入して確かめる、という流れが言えている。",
+        more: "具体例「x=4を元の式に入れる」と言えるとベスト。",
+      },
+    ];
+
+    let step = 0;
+    let subject = "";
+    let unit = "";
+
+    const setup = document.getElementById("setup");
+    const chat = document.getElementById("chat");
+    const messages = document.getElementById("messages");
+    const sessionMeta = document.getElementById("sessionMeta");
+    const answer = document.getElementById("answer");
+    const orchNote = document.getElementById("orchNote");
+
+    function addMsg(kind, html) {
+      const el = document.createElement("div");
+      el.className = "msg " + kind;
+      el.innerHTML = html;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function askCurrent() {
+      if (step >= QUESTIONS.length) {
+        finishSession();
+        return;
+      }
+      addMsg("senpai", '<span class="label">理解チェック係（shiken-mae-check）</span>' + QUESTIONS[step].q);
+      answer.focus();
+    }
+
+    function finishSession() {
+      addMsg(
+        "senpai",
+        '<span class="label">班長（オーケストレーション）まとめ</span>' +
+          "今日の理解チェックおつかれさま！\n\n" +
+          "✅ できたこと: 一次方程式を「操作 → xだけ → 確かめ方」で説明できた\n" +
+          "📌 明日やること: 文章題を1問だけ同じ形式で説明する\n\n" +
+          "（Cursor本番では verifier を続けて呼ぶこともできる）"
+      );
+      document.getElementById("sendBtn").disabled = true;
+      answer.disabled = true;
+      orchNote.classList.add("show");
+    }
+
+    document.getElementById("startBtn").onclick = () => {
+      subject = document.getElementById("subject").value;
+      unit = document.getElementById("unit").value.trim() || "一次方程式";
+      step = 0;
+      messages.innerHTML = "";
+      setup.style.display = "none";
+      chat.classList.add("active");
+      sessionMeta.textContent = `${subject} · ${unit} · 質問は1つずつ（プロトタイプ）`;
+      orchNote.classList.remove("show");
+      document.getElementById("sendBtn").disabled = false;
+      answer.disabled = false;
+      askCurrent();
+    };
+
+    function sendAnswer() {
+      const text = answer.value.trim();
+      if (!text || step >= QUESTIONS.length) return;
+      addMsg("you", '<span class="label">あなた</span>' + text);
+      answer.value = "";
+      const cur = QUESTIONS[step];
+      const passed = cur.ok(text);
+      const fb =
+        '<div class="feedback">' +
+        '<div class="step"><strong>できていること:</strong> ' + (passed ? cur.good : "説明の一部は拾えている。もう少し言葉を足そう。") +
+        "</div>" +
+        '<div class="step hint"><strong>もう一歩:</strong> ' + cur.more + "</div>" +
+        "</div>";
+      addMsg("senpai", '<span class="label">理解チェック係</span>' + fb);
+      step++;
+      if (step < QUESTIONS.length) {
+        setTimeout(askCurrent, 400);
+      } else {
+        setTimeout(finishSession, 500);
+      }
+    }
+
+    document.getElementById("sendBtn").onclick = sendAnswer;
+    answer.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendAnswer();
+    });
+    document.getElementById("resetBtn").onclick = () => location.reload();
+  </script>
+</body>
+</html>

@@ -127,6 +127,41 @@ def shot_06():
     save("06-slash-invoke-example.png", im)
 
 
+def shot_09():
+    """画面プロトタイプ（math-check-app）の教材用キャプチャ。"""
+    im = Image.new("RGB", (720, 900), (244, 247, 251))
+    d = ImageDraw.Draw(im)
+    d.text((200, 28), "📐 理解チェック練習", fill=(30, 41, 59), font=font(26, True))
+    d.text((120, 68), "暗記じゃなく、自分の言葉で説明できるか確認", fill=(100, 116, 139), font=font(15))
+    d.rounded_rectangle([200, 100, 520, 132], radius=20, fill=(219, 234, 254))
+    d.text((215, 108), "本番AI → Cursor shiken-mae-check", fill=(37, 99, 235), font=font(13, True))
+    d.rounded_rectangle([40, 150, 680, 820], radius=24, fill=(255, 255, 255))
+    d.text((60, 175), "数学 · 一次方程式 · 質問は1つずつ", fill=(100, 116, 139), font=font(14))
+    d.rounded_rectangle([60, 200, 620, 290], radius=16, fill=(241, 245, 249))
+    d.text((76, 215), "理解チェック係", fill=(100, 116, 139), font=font(12, True))
+    d.text(
+        (76, 235),
+        "例題 x + 3 = 7 を解くとき、\n最初に何をするか説明してみて。",
+        fill=(30, 41, 59),
+        font=font(17),
+        spacing=6,
+    )
+    d.rounded_rectangle([220, 310, 620, 380], radius=16, fill=(37, 99, 235))
+    d.text((240, 330), "あなた", fill=(219, 234, 254), font=font(12, True))
+    d.text((240, 348), "両辺から3を引いて x だけにする", fill=(255, 255, 255), font=font(16))
+    d.rounded_rectangle([60, 400, 620, 520], radius=16, fill=(241, 245, 249))
+    d.text((76, 415), "理解チェック係", fill=(100, 116, 139), font=font(12, True))
+    d.text((76, 438), "できていること: 両辺に同じ操作が言えている", fill=(5, 150, 105), font=font(15))
+    d.text((76, 468), "もう一歩: なぜ両辺から同じ数かを足そう", fill=(217, 119, 6), font=font(15))
+    d.rounded_rectangle([60, 540, 620, 650], radius=16, fill=(254, 243, 199))
+    d.text((76, 558), "班長まとめ（オーケストレーション）", fill=(180, 83, 9), font=font(13, True))
+    d.text((76, 582), "今日のできたこと3つ / 明日やること1つ", fill=(30, 41, 59), font=font(16))
+    d.rounded_rectangle([60, 700, 620, 760], radius=12, fill=(37, 99, 235))
+    d.text((280, 722), "送信", fill=(255, 255, 255), font=font(18, True))
+    d.text((48, 840), "prototype/math-check-app/index.html をブラウザで開く", fill=(100, 116, 139), font=font(13))
+    save("09-math-check-app-prototype.png", im)
+
+
 def shot_08():
     im, d = new_canvas("ポイント08：オーケストレーション（班長が係を順番に起動）")
     boxes = [
@@ -158,6 +193,7 @@ def main():
     shot_05()
     shot_06()
     shot_08()
+    shot_09()
 
 
 if __name__ == "__main__":

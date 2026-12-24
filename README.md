@@ -14,6 +14,18 @@
 `.cursor/rules/subagent-note-prototype-course.mdc` が **alwaysApply** で有効です。  
 プロトタイプ優先・中学生向け表現・設定ポイントのスクショ 02〜06 は省略禁止です。
 
+## アプリのイメージ（まずここ）
+
+ブラウザで動く **数学・理解チェック画面**（チャット風）:
+
+```bash
+open prototype/math-check-app/index.html
+```
+
+- 画面: `prototype/math-check-app/`
+- 本番 AI: Cursor の `/shiken-mae-check`
+- 解説: [`docs/prototype/02-数学理解チェック-役割表と使い方.md`](docs/prototype/02-数学理解チェック-役割表と使い方.md)
+
 ## 5分で試す（プロトタイプ）
 
 1. [Cursor](https://cursor.com) でこのフォルダを開く  

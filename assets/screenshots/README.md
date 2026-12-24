@@ -7,6 +7,7 @@
 | ファイル | 内容 |
 |----------|------|
 | `01-official-docs-subagents-top.png` | 公式「Agents Window subagents」ページ上部 |
+| `09-math-check-app-prototype.png` | 数学理解チェック **画面プロトタイプ** の見本（実機は `prototype/math-check-app/index.html`） |
 
 ## プロトタイプ講座用（Rule 必須 02〜06）
 
