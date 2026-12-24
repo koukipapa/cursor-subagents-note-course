@@ -24,6 +24,8 @@
 
 - **実行委員長** → 班長（メイン Agent）
 - **接客リハ係** → `shiken-mae-check`
+- **計画案** → `lesson-planner`
+- **宣伝** → `senden-writer`
 - **開店前チェック** → `verifier`
 
 （数学の例は [`prototype/math-check-app/`](prototype/math-check-app/) に残しています）
