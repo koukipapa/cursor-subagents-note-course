@@ -26,13 +26,23 @@
 
 くわしい設計: [`docs/prototype/01-シンプル設計プロトタイプ.md`](docs/prototype/01-シンプル設計プロトタイプ.md)
 
+## オーケストレーション（指揮は誰？）
+
+**係は `.cursor/agents/` にいる。指揮するのはメイン Agent（班長）。**  
+図解とコピペ用の依頼文:
+
+- [`docs/architecture/オーケストレーションの全体像.md`](docs/architecture/オーケストレーションの全体像.md)
+- [`docs/examples/講座パイプライン-班長への依頼.md`](docs/examples/講座パイプライン-班長への依頼.md)
+
 ## サブエージェント一覧
 
 | name | 用途 |
 |------|------|
+| `lesson-planner` | 複数サブの実行順を設計（パイプラインの設計図） |
 | `chugakusei-checker` | 説明文が中学生に伝わるかチェック（readonly） |
 | `verifier` | 完了報告を証拠付きで検証 |
 | `homework-debugger` | エラー・テスト失敗のデバッグ |
+| `shiken-mae-check` | テスト前の理解チェック（プロトタイプ） |
 
 ## 公式ドキュメント
 

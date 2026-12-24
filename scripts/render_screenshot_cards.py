@@ -127,6 +127,29 @@ def shot_06():
     save("06-slash-invoke-example.png", im)
 
 
+def shot_08():
+    im, d = new_canvas("ポイント08：オーケストレーション（班長が係を順番に起動）")
+    boxes = [
+        (80, 120, 200, 200, "あなた", TEXT),
+        (280, 120, 460, 200, "班長\nメインAgent", ACCENT),
+        (560, 100, 720, 180, "chugakusei\n-checker", BLUE),
+        (560, 220, 720, 300, "verifier", BLUE),
+        (780, 120, 1100, 280, "班長が結果を\n1本にまとめて返す", STR),
+    ]
+    for x1, y1, x2, y2, label, col in boxes:
+        d.rounded_rectangle([x1, y1, x2, y2], radius=12, fill=PANEL, outline=col, width=2)
+        d.multiline_text((x1 + 16, y1 + 20), label, fill=col, font=font(17), spacing=6)
+    d.line([(200, 160), (280, 160)], fill=MUTED, width=2)
+    d.polygon([(275, 155), (285, 160), (275, 165)], fill=MUTED)
+    d.line([(460, 140), (560, 140)], fill=MUTED, width=2)
+    d.polygon([(555, 135), (565, 140), (555, 145)], fill=MUTED)
+    d.line([(460, 260), (540, 260), (540, 260), (560, 260)], fill=MUTED, width=2)
+    d.line([(720, 190), (780, 190)], fill=MUTED, width=2)
+    d.text((48, 360), "※ オーケストレーター＝班長。係の .md は「レシピ」だけ", fill=ACCENT, font=font(20, True))
+    d.text((48, 400), "Task → サブ → 結果が班長に戻る → 次のサブ、を班長が繰り返す", fill=TEXT, font=font(18))
+    save("08-orchestration-flow.png", im)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     shot_02()
@@ -134,6 +157,7 @@ def main():
     shot_04()
     shot_05()
     shot_06()
+    shot_08()
 
 
 if __name__ == "__main__":
